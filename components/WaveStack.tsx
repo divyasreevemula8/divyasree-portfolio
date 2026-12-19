@@ -50,7 +50,7 @@ function Card({ i, f, children }: { i: number; f: MotionValue<number>; children:
       {i > 0 && <Foam opacity={foam} />}
       {/* solid backing so the card underneath doesn't show through the glassy card; if an opened
           demo makes it taller than the screen it scrolls, and the wheel passes on to the page at the end */}
-      <div className="relative max-h-[calc(100vh-11rem)] overflow-y-auto rounded-3xl bg-stone-50 dark:bg-stone-950">
+      <div className="relative max-h-[calc(100vh-11rem)] overflow-y-auto overflow-x-hidden rounded-3xl bg-stone-50 dark:bg-stone-950">
         {children}
         <motion.div aria-hidden style={{ opacity: veil }} className="pointer-events-none absolute inset-0 rounded-3xl bg-stone-50 dark:bg-stone-950" />
       </div>
@@ -89,7 +89,7 @@ export function WaveStack({ items, labels }: { items: React.ReactNode[]; labels:
   const [roomy, setRoomy] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px) and (min-height: 680px)");
+    const mq = window.matchMedia("(min-width: 768px) and (min-height: 560px)");
     const set = () => setRoomy(mq.matches);
     set();
     mq.addEventListener("change", set);

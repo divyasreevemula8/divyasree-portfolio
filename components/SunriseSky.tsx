@@ -109,6 +109,12 @@ export function SunriseSky() {
     let w = 0;
     let h = 0;
     let wisps: Wisp[] = [];
+    // the sky, sun, bloom and haze only change with the sunrise easing and the scroll position, so they
+    // are painted once into this offscreen canvas and copied each frame (three full-screen gradients
+    // per frame were the most expensive thing on the page)
+    const back = document.createElement("canvas");
+    const bctx = back.getContext("2d")!;
+    let backKey = "";
     let raf = 0;
     let last = performance.now();
     const born = performance.now();
@@ -144,6 +150,10 @@ export function SunriseSky() {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      back.width = w * dpr;
+      back.height = h * dpr;
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      backKey = "";
       const n = w < 640 ? 4 : 6;
       wisps = Array.from({ length: n }, (_, i) => {
         const ww = Math.min(w * 0.75, 260 + Math.random() * 260);
@@ -164,46 +174,54 @@ export function SunriseSky() {
       // ease the first rise on load over ~4 s
       const rise = still ? 1 : 1 - Math.pow(1 - Math.min((now - born) / 4000, 1), 3);
 
+      // repaint the cached layers only when they would visibly change
+      // the sun moves ~0.3 screen heights over the whole page, so a 1/250 step is under a pixel
+      const sunP = Math.round(progress * 250) / 250;
+      const key = `${rise.toFixed(3)}|${sunP}`;
+      if (key !== backKey) {
+        backKey = key;
+        bctx.clearRect(0, 0, w, h);
+        // sky: cool pale blue up top, clear in the middle, apricot toward the horizon
+        const sky = bctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, "rgba(198,221,240,0.38)");
+        sky.addColorStop(0.45, "rgba(250,240,228,0)");
+        sky.addColorStop(0.8, `rgba(238,224,200,${0.18 + 0.12 * rise})`);
+        sky.addColorStop(1, `rgba(226,206,176,${0.3 + 0.15 * rise})`);
+        bctx.fillStyle = sky;
+        bctx.fillRect(0, 0, w, h);
+
+        // the sun, low on the bottom edge, climbing a little with scroll
+        const R = Math.max(28, Math.min(w, h) * 0.055);
+        const sx = w * 0.78;
+        const sy = h + R * 1.6 - rise * R * 1.9 - sunP * h * 0.28;
+        const bloom = bctx.createRadialGradient(sx, sy, R * 0.5, sx, sy, R * 16);
+        bloom.addColorStop(0, `rgba(246,232,200,${0.5 * rise})`);
+        bloom.addColorStop(0.25, `rgba(236,214,180,${0.22 * rise})`);
+        bloom.addColorStop(1, "rgba(236,214,180,0)");
+        bctx.fillStyle = bloom;
+        bctx.fillRect(0, 0, w, h);
+        // a wide flat haze band along the horizon, brightest under the sun
+        const haze = bctx.createRadialGradient(sx, h, 0, sx, h, w * 0.9);
+        haze.addColorStop(0, `rgba(240,226,200,${0.35 * rise})`);
+        haze.addColorStop(1, "rgba(240,226,200,0)");
+        bctx.save();
+        bctx.translate(0, h);
+        bctx.scale(1, 0.18);
+        bctx.translate(0, -h);
+        bctx.fillStyle = haze;
+        bctx.fillRect(0, 0, w, h * 2);
+        bctx.restore();
+        const disk = bctx.createRadialGradient(sx, sy, 0, sx, sy, R);
+        disk.addColorStop(0, "rgba(255,252,246,0.95)");
+        disk.addColorStop(0.7, "rgba(250,242,226,0.9)");
+        disk.addColorStop(1, "rgba(236,222,196,0.6)");
+        bctx.fillStyle = disk;
+        bctx.beginPath();
+        bctx.arc(sx, sy, R, 0, Math.PI * 2);
+        bctx.fill();
+      }
       ctx.clearRect(0, 0, w, h);
-
-      // sky: cool pale blue up top, clear in the middle, apricot toward the horizon
-      const sky = ctx.createLinearGradient(0, 0, 0, h);
-      sky.addColorStop(0, "rgba(198,221,240,0.38)");
-      sky.addColorStop(0.45, "rgba(250,240,228,0)");
-      sky.addColorStop(0.8, `rgba(238,224,200,${0.18 + 0.12 * rise})`);
-      sky.addColorStop(1, `rgba(226,206,176,${0.3 + 0.15 * rise})`);
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, w, h);
-
-      // the sun, low on the bottom edge, climbing a little with scroll
-      const R = Math.max(28, Math.min(w, h) * 0.055);
-      const sx = w * 0.78;
-      const sy = h + R * 1.6 - rise * R * 1.9 - progress * h * 0.28;
-      const bloom = ctx.createRadialGradient(sx, sy, R * 0.5, sx, sy, R * 16);
-      bloom.addColorStop(0, `rgba(246,232,200,${0.5 * rise})`);
-      bloom.addColorStop(0.25, `rgba(236,214,180,${0.22 * rise})`);
-      bloom.addColorStop(1, "rgba(236,214,180,0)");
-      ctx.fillStyle = bloom;
-      ctx.fillRect(0, 0, w, h);
-      // a wide flat haze band along the horizon, brightest under the sun
-      const haze = ctx.createRadialGradient(sx, h, 0, sx, h, w * 0.9);
-      haze.addColorStop(0, `rgba(240,226,200,${0.35 * rise})`);
-      haze.addColorStop(1, "rgba(240,226,200,0)");
-      ctx.save();
-      ctx.translate(0, h);
-      ctx.scale(1, 0.18);
-      ctx.translate(0, -h);
-      ctx.fillStyle = haze;
-      ctx.fillRect(0, 0, w, h * 2);
-      ctx.restore();
-      const disk = ctx.createRadialGradient(sx, sy, 0, sx, sy, R);
-      disk.addColorStop(0, "rgba(255,252,246,0.95)");
-      disk.addColorStop(0.7, "rgba(250,242,226,0.9)");
-      disk.addColorStop(1, "rgba(236,222,196,0.6)");
-      ctx.fillStyle = disk;
-      ctx.beginPath();
-      ctx.arc(sx, sy, R, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.drawImage(back, 0, 0, w, h);
 
       if (!still) {
         // a jet high up, trailing a contrail that fades and spreads behind it

@@ -10,7 +10,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-jb" });
 
 const title = `${profile.name} — ${profile.title}`;
 // Search engines show ~155 characters; lead with the name so "Divyasree Vemula" searches match.
-const description = `${profile.name} is a ${profile.title} in ${profile.location} with 4+ years building cloud data pipelines (Azure Data Factory, SSIS, SQL, Python) and GenAI agents.`;
+const description = `${profile.name} is a ${profile.title} in ${profile.location} with 4+ years building ETL pipelines (Azure Data Factory, SSIS, SQL Server, Python, dbt) and Power BI and Tableau dashboards.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -22,8 +22,8 @@ export const metadata: Metadata = {
     "Divyasree",
     "Vemula",
     "Data Engineer",
-    "AI Engineer",
-    "Data & AI Engineer",
+    "Data Analyst",
+    "BI Developer",
     "Winnipeg",
     "Canada",
     "Azure Data Factory",

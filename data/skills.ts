@@ -1,6 +1,6 @@
 import {
   siPython, siPandas, siNumpy, siApachespark, siFastapi, siPydantic, siPostgresql, siDocker, siGit,
-  siGooglegemini, siGooglecloud, siFirebase, siAirtable, siMake, siJira, siPytorch, siDbeaver, siOpenai,
+  siGooglegemini, siGooglebigquery, siDbt, siDuckdb, siSalesforce, siGithubactions, siAirtable, siMake, siJira, siPytorch, siDbeaver, siOpenai,
 } from "simple-icons";
 import { sqlServer, dataFactory, devOps, powerBi, db2, llamaIndex, azure, ibm } from "./logos";
 
@@ -24,7 +24,9 @@ export const skills: Skill[] = [
   { name: "SSIS", group: "Data & Cloud", art: { ...sqlServer, hex: "CC2927" } },
   { name: "Azure DevOps", group: "Data & Cloud", art: { ...devOps, hex: "0078D4" } },
   { name: "PySpark", group: "Data & Cloud", icon: si(siApachespark) },
-  { name: "Google Cloud Run", group: "Data & Cloud", icon: si(siGooglecloud) },
+  { name: "dbt", group: "Data & Cloud", icon: si(siDbt) },
+  { name: "BigQuery", group: "Data & Cloud", icon: si(siGooglebigquery) },
+  { name: "GitHub Actions", group: "Data & Cloud", icon: si(siGithubactions) },
   { name: "Docker", group: "Data & Cloud", icon: si(siDocker) },
 
   { name: "Gemini", group: "AI", icon: si(siGooglegemini) },
@@ -36,11 +38,13 @@ export const skills: Skill[] = [
   { name: "SQL Server", group: "Databases", art: { ...sqlServer, hex: "CC2927" } },
   { name: "IBM Db2", group: "Databases", icon: { ...db2, hex: "0F62FE" } },
   { name: "PostgreSQL", group: "Databases", icon: si(siPostgresql) },
-  { name: "Firestore", group: "Databases", icon: si(siFirebase) },
+  { name: "DuckDB", group: "Databases", icon: si(siDuckdb) },
   { name: "DBeaver", group: "Databases", icon: si(siDbeaver) },
 
   { name: "Power BI", group: "BI", art: { ...powerBi, hex: "E8B100" } },
+  { name: "Tableau", group: "BI", mono: { text: "T", hex: "E97627" } },
   { name: "IBM Cognos", group: "BI", icon: { ...ibm, hex: "0F62FE" } },
+  { name: "Salesforce", group: "BI", icon: si(siSalesforce) },
 
   { name: "Python", group: "Code & Tools", icon: si(siPython) },
   { name: "Pandas", group: "Code & Tools", icon: si(siPandas) },

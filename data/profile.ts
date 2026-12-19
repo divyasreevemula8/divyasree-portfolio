@@ -2,7 +2,7 @@
 
 export const profile = {
   name: "Divyasree Vemula",
-  title: "Data & AI Engineer",
+  title: "Data Engineer & Data Analyst",
   location: "Winnipeg, MB, Canada",
   email: "vemuladivya212@gmail.com",
   linkedin: "https://www.linkedin.com/in/dsv8",
@@ -12,28 +12,30 @@ export const profile = {
   siteUrl: "https://www.itsdivyasree.com/",
   // paste the code from Google Search Console's "HTML tag" verification here (just the content="…" value)
   googleVerification: "gYFv9nYhrVGHDaMGJN7H-O-jpH2ac_l_MjneQx1nQ-k",
-  promises: ["pipelines built", "messy data cleaned", "AI agents shipped"],
+  promises: ["pipelines built", "messy data cleaned", "dashboards shipped"],
   // drop your photo at public/me.jpg (square works best); a doodle placeholder shows until it exists
   photo: "/me.jpg",
   summary:
-    "Data & AI Engineer with 4+ years designing cloud ETL/ELT pipelines, enterprise data integrations and agentic AI systems.",
+    "Data Engineer and Data Analyst with 4+ years across Azure, SQL Server, Python and BI tools: I turn scattered business data into reliable pipelines and dashboards that people actually use to make decisions.",
   about: [
-    "I cover the full data lifecycle: ingesting data from enterprise systems, modelling and validating it, and delivering it to analytics and applications.",
-    "Recently I've been pairing that foundation with applied AI: natural-language querying agents, LLM workflows with function calling, and voice synthesis.",
+    "I work on both ends of the data lifecycle: building and tuning ETL pipelines in Azure Data Factory and SSIS, and turning the results into reporting in Power BI, Tableau and IBM Cognos.",
+    "I understand where the data comes from, clean and model it properly, and present it so the business can act on it.",
   ],
 };
 
 // About section = the result of `SELECT * FROM divyasree;`. Rows with an empty value are hidden.
 export const aboutFacts: { col: string; type: string; value: string }[] = [
   { col: "name", type: "varchar", value: "Divyasree Vemula" },
-  { col: "role", type: "varchar", value: "Data & AI Engineer" },
+  { col: "role", type: "varchar", value: "Data Engineer & Data Analyst" },
   { col: "based_in", type: "varchar", value: "Winnipeg, MB, Canada" },
   { col: "years_in_data", type: "int", value: "4+" },
-  { col: "go_to_stack", type: "text[]", value: "ADF · SSIS · SQL · Python · Gemini" },
+  { col: "go_to_stack", type: "text[]", value: "ADF · SSIS · SQL Server · Python · dbt · Power BI · Tableau" },
   { col: "superpower", type: "varchar", value: "messy data → clean, trusted tables" },
-  { col: "degree", type: "varchar", value: "B.E. Electronics & Communication (KITS, India)" },
-  { col: "pg_diploma", type: "varchar", value: "Data Analytics (St. Clair College)" },
-  { col: "learning_now", type: "varchar", value: "Data Science (WorldQuant University)" },
+  { col: "pg_diploma", type: "varchar", value: "Data Analytics for Business (St. Clair College) · GPA 4.0/4.0" },
+  { col: "degree", type: "varchar", value: "B.E. Electronics & Communication (KITS, India) · CGPA 8.0/10" },
+  { col: "learning_now", type: "varchar", value: "Data Science Lab (WorldQuant University)" },
+  { col: "certs", type: "text[]", value: "BCG X Data Science · Deloitte Data Analytics · HP LIFE Data Science & Analytics" },
+  { col: "open_to", type: "varchar", value: "Data Engineer · Data Analyst · BI Developer (remote / hybrid)" },
   // edit me: fill these in and they appear on the site
   { col: "fuel", type: "varchar", value: "" }, // e.g. "chai"
   { col: "hobby", type: "varchar", value: "" },
@@ -78,7 +80,7 @@ export const experience: Role[] = [
   {
     title: "Data Analyst & AI Generalist",
     company: "Interact Health PRO",
-    place: "Winnipeg, MB (Remote)",
+    place: "Winnipeg, MB (Remote) · Internship",
     period: "May 2025 – Sep 2025",
     story: "Automated 5 GenAI pipelines and shipped domain-specific AI agents.",
     impact: [
@@ -113,7 +115,7 @@ export const experience: Role[] = [
     company: "Parian Logistics Inc.",
     place: "Winnipeg, MB (Hybrid)",
     period: "Oct 2024 – Apr 2025",
-    story: "Kept logistics data flowing: Db2 → SSIS → ADLS → Cognos.",
+    story: "Kept logistics data flowing: Db2 → SSIS → Azure Storage → Cognos.",
     impact: [
       { value: "0", label: "pipeline run failures after tuning" },
       { value: "E2E", label: "data lineage documented for audits" },
@@ -124,7 +126,7 @@ export const experience: Role[] = [
       nodes: [
         { label: "IBM Db2", sub: "source views", desc: "Optimized views expose clean, joined logistics data to downstream jobs." },
         { label: "SSIS", sub: "scheduled ETL", desc: "Tuned packages move data on schedule with error handling and no data loss." },
-        { label: "ADLS Gen2", sub: "staging", desc: "Structured extracts are staged in the data lake for enterprise analytics." },
+        { label: "Azure Storage", sub: "staging", desc: "Structured extracts are staged in Azure Storage for enterprise analytics." },
         { label: "Cognos", sub: "reporting", desc: "Self-serve dashboards for warehouse operations, with validated query performance." },
         { label: "Lineage", sub: "audit trail", desc: "Source-to-report lineage documented for audits and compliance." },
       ],
@@ -201,6 +203,19 @@ SELECT * FROM ranked WHERE rn = 1;`,
     },
   },
   {
+    title: "Application Support Analyst",
+    company: "Sitel Group",
+    place: "Toronto, ON (Remote) · Contract",
+    period: "Jun 2022 – Dec 2022",
+    story: "Resolved QuickBooks invoicing issues and fixed root causes with engineering.",
+    impact: [
+      { value: 95, suffix: "%", label: "first-contact resolution rate" },
+      { value: 30, suffix: "%", kind: "down", label: "recurring escalations" },
+      { value: 20, suffix: "%", kind: "down", label: "new-agent ramp-up time" },
+    ],
+    tools: ["QuickBooks", "Troubleshooting", "Root-cause analysis", "Documentation"],
+  },
+  {
     title: "System & Database Engineer",
     company: "Shanta Software Solutions Pvt. Ltd.",
     place: "Hyderabad, India",
@@ -234,22 +249,63 @@ export type Project = {
   blurb: string;
   details: string[];
   stack: string[];
-  href?: string; // add a repo/demo URL to make the card a link
-  scene?: "vanet" | "bandhu"; // optional animated illustration on the card
+  href?: string; // add a repo/demo URL to make the whole card a link
+  links?: { label: string; href: string }[]; // several links (e.g. live site + repo); shown as a row, card itself isn't a link
+  note?: string; // small muted line, e.g. why a repo is private
+  scene?: "vanet" | "loonie" | "health"; // optional animated illustration on the card
 };
 
 export const projects: Project[] = [
   {
-    name: "Bandhu",
-    blurb: "Universal voice persona & autonomous agent platform for voice preservation and proactive care.",
+    name: "LoonieList Grocery Prices",
+    blurb: "What everyday groceries cost across Canada, by province and over time: the analytics side of my LoonieList price app.",
     details: [
-      "Autonomous multi-agent platform deployed as containerized microservices on Google Cloud Run.",
-      "Chat ingestion pipeline parses WhatsApp exports; Gemini extracts dialect (Telugu/Chittoor), phrasing and relationship context into structured PersonaProfiles.",
-      "Zero-shot neural voice cloning (IndicF5) with a low-latency Google Cloud TTS fallback for real-time conversational audio.",
-      "Agentic reasoning loop with Gemini function calling, session memory in Firestore and scheduled proactive check-ins.",
+      "Python ingest of Statistics Canada retail prices and food CPI into Google BigQuery, with retries and a checksum manifest.",
+      "dbt star schema (staging → core → marts) guarded by 53 data-quality tests: grain, relationships, price ranges, freshness.",
+      "5-page Power BI report with DAX measures and a custom theme: headline basket, province compare, item lookup, prices vs CPI.",
+      "Refreshed every month by GitHub Actions; every number is an official StatCan figure.",
     ],
-    stack: ["Python", "Google Gemini", "FastAPI", "IndicF5", "Firestore", "Cloud Run"],
-    scene: "bandhu",
+    stack: ["Python", "BigQuery", "dbt", "Power BI", "DAX", "GitHub Actions"],
+    note: "The code is private while LoonieList is still being tested. Happy to give access if you're interested, just ask.",
+    scene: "loonie",
+  },
+  {
+    name: "Universal Health",
+    blurb: "How many people worldwide can't get, afford or understand health care, in open WHO and World Bank data for 199 countries.",
+    details: [
+      "Python ingest from the WHO Global Health Observatory and World Bank APIs, with retries and backoff.",
+      "dbt + DuckDB bronze / silver / gold layers with 18 tests, including a check that headline figures match the API data.",
+      "Two front ends from one gold layer: a Power BI report and a library-free HTML/SVG web dashboard.",
+      "Monthly refresh with GitHub Actions; every figure shows its source and year.",
+    ],
+    stack: ["Python", "dbt", "DuckDB", "SQL", "Power BI", "GitHub Actions"],
+    links: [
+      { label: "Live dashboard", href: "https://health.itsdivyasree.com" },
+      { label: "Code", href: "https://github.com/divyasreevemula8/Universal-Health-Data" },
+    ],
+    scene: "health",
+  },
+  {
+    name: "Kinwise: Plain-Language Health Guide",
+    blurb: "A free, browser-only tool that helps patients and families understand medical reports and ask the right questions sooner, for the UK, Canada, the US and India.",
+    details: [
+      "Parser that pulls lab values out of unstructured report text and normalizes units and formats across countries (µmol/L or mg/dL, lakhs or ×10⁹/L, reference ranges, dates).",
+      "Published clinical scores (MELD-Na, MELD 3.0, Child-Pugh, FIB-4, CKD-EPI 2021 with KDIGO and others), each checked against its source.",
+      "Handles real-world edge cases: negation (\"no ascites\"), units written before values, qualifiers like \"(Direct)\" or \"(Urine)\".",
+      "Runs entirely in the browser with no backend, so no personal data leaves the device.",
+    ],
+    stack: ["JavaScript", "HTML", "CSS", "Node.js", "Playwright"],
+    note: "Personal project: not medical advice and not yet clinically reviewed.",
+  },
+  {
+    name: "Enterprise Data Intelligence & Natural Language Query Agent",
+    blurb: "A hybrid RAG and Text-to-SQL analytics agent that lets non-technical business users query transactional databases and documentation in plain English.",
+    details: [
+      "Vector indexing pipelines over business documentation for retrieval-augmented answers.",
+      "SQL schema guardrails and automated execution safety checks to protect data integrity.",
+      "Cut ad-hoc reporting turnaround by 70% by replacing manual query requests with self-serve questions.",
+    ],
+    stack: ["Python", "Azure OpenAI", "RAG", "Text-to-SQL", "LlamaIndex", "SQL Server"],
   },
   {
     name: "VANET Threat Detection",
@@ -264,15 +320,24 @@ export const projects: Project[] = [
 ];
 
 export const education = [
-  { title: "Data Science (in progress)", place: "WorldQuant University", period: "now" },
-  { title: "Post-Graduate Diploma, Data Analytics for Business", place: "St. Clair College, Windsor ON", period: "2020 – 2022" },
-  { title: "B.E., Electronics & Communication Engineering", place: "Kakatiya Institute of Technology & Science, India", period: "2015 – 2019" },
+  { title: "Data Science Lab", place: "WorldQuant University", period: "now" },
+  { title: "Post-Graduate Diploma, Data Analytics for Business (GPA 4.0/4.0)", place: "St. Clair College, Windsor ON", period: "2020 – 2022" },
+  { title: "B.E., Electronics & Communication Engineering (CGPA 8.0/10)", place: "Kakatiya Institute of Technology & Science, India", period: "2015 – 2019" },
 ];
 
 // LinkedIn recommendations, quoted verbatim. `highlight` must be an exact substring of `quote`;
 // it gets a marker-style highlight that sweeps in. Add more by appending objects here.
 export type Testimonial = { name: string; title: string; relation: string; date: string; quote: string; highlight?: string };
 export const testimonials: Testimonial[] = [
+  {
+    name: "Sagar Rajbhandari",
+    title: "IT Infrastructure Administrator at Urban Barn",
+    relation: "Senior colleague at Parian Logistics",
+    date: "November 2026",
+    quote:
+      "I had the pleasure of working with Divya at Parian Logistics and was consistently impressed by her technical expertise, analytical mindset, and collaborative approach. she has a strong ability to understand complex business requirements, translate them into effective technical solutions, and ensure seamless data integration across systems. Her attention to detail, problem-solving skills, and commitment to data accuracy make her a valuable asset to any team. Beyond her technical capabilities, Divya is a reliable and approachable colleague who communicates effectively and works exceptionally well with others. I highly recommend her to any organization looking for a skilled Integration and Data Analyst.",
+    highlight: "translate them into effective technical solutions, and ensure seamless data integration across systems",
+  },
   {
     name: "Todd McDermid",
     title: "Data Engineering Innovator",

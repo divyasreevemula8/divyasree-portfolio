@@ -28,7 +28,7 @@ const FIRST_PASS: Feed[] = [
   { raw: "2023-13-01", clean: null },
   { raw: "adf|ssis|sql", clean: "ADF · SSIS · SQL" },
   { raw: "dup", clean: null },
-  { raw: "genai agnts", clean: "GenAI agents" },
+  { raw: "pwr bi|tableau", clean: "Power BI · Tableau" },
   { raw: "#REF!", clean: null },
 ];
 const JUNK = ["NULL", "dup", "#REF!", "n/a", "??", "2019/02/30", "null", "N/A"];

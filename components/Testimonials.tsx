@@ -35,7 +35,7 @@ function StackCard({ t, i, n, progress }: { t: Testimonial; i: number; n: number
   const opacity = useTransform(progress, [i / n, 1], [1, i === n - 1 ? 1 : 0.75]);
 
   return (
-    <div className="sticky top-20 flex min-h-[60vh] items-start justify-center sm:top-24 sm:h-[70vh]">
+    <div className="sticky top-20 flex min-h-[60vh] items-start justify-center sm:top-24 sm:min-h-[70vh]">
       <motion.figure
         style={{ scale, opacity, top: i * 22 }}
         className="relative w-full origin-top overflow-hidden rounded-3xl border border-stone-200 bg-stone-50 p-5 shadow-[0_18px_40px_-24px_rgba(15,30,38,.35)] sm:p-9 dark:border-stone-800 dark:bg-stone-900"

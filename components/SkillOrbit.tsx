@@ -7,7 +7,7 @@ import { Bubble } from "./SkillPile";
 
 // Logos orbit the centre in three rings. The rings spin in CSS (see .orbit-* in globals.css);
 // each logo counter-spins so it stays upright. Hovering or focusing a logo pauses everything.
-const core = ["Python", "SQL Server", "PySpark", "Azure Data Factory", "Power BI", "Gemini"];
+const core = ["Python", "SQL Server", "Azure Data Factory", "dbt", "Power BI", "Tableau"];
 const rest = skills.filter((s) => !core.includes(s.name));
 const rings: { items: Skill[]; radius: number; seconds: number; reverse?: boolean }[] = [
   { items: core.map((n) => skills.find((s) => s.name === n)!).filter(Boolean), radius: 24, seconds: 30 },

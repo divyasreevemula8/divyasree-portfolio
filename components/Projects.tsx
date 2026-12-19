@@ -5,7 +5,8 @@ import { projects, type Project } from "@/data/profile";
 import { Reveal, SectionLabel } from "./Reveal";
 import { VanetScene } from "./VanetScene";
 import { WaveStack } from "./WaveStack";
-import { BandhuScene } from "./BandhuScene";
+import { LoonieScene } from "./LoonieScene";
+import { HealthScene } from "./HealthScene";
 
 function Card({ p }: { p: Project }) {
   // Cursor-follow spotlight: pointer position is written to CSS vars and read by the gradient overlay.
@@ -27,8 +28,10 @@ function Card({ p }: { p: Project }) {
     ty.set(0.5);
   };
 
-  const Tag = p.href ? motion.a : motion.article;
-  const linkProps = p.href ? { href: p.href, target: "_blank", rel: "noopener noreferrer" } : {};
+  // a card with several links stays an <article>, so its links are never nested inside another <a>
+  const whole = p.href && !p.links;
+  const Tag = whole ? motion.a : motion.article;
+  const linkProps = whole ? { href: p.href, target: "_blank", rel: "noopener noreferrer" } : {};
 
   return (
     <Tag
@@ -49,7 +52,7 @@ function Card({ p }: { p: Project }) {
       <div className="relative">
         <div className="flex items-start justify-between gap-4">
           <h3 className="text-base font-medium">{p.name}</h3>
-          {p.href && (
+          {whole && (
             <span className="text-stone-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent dark:group-hover:text-accent-dark">↗</span>
           )}
         </div>
@@ -60,7 +63,8 @@ function Card({ p }: { p: Project }) {
           ))}
         </ul>
         {p.scene === "vanet" && <VanetScene />}
-        {p.scene === "bandhu" && <BandhuScene />}
+        {p.scene === "loonie" && <LoonieScene />}
+        {p.scene === "health" && <HealthScene />}
         <ul className="mt-5 flex flex-wrap gap-1.5">
           {p.stack.map((s) => (
             <li key={s} className="rounded-full border border-stone-200 px-2.5 py-0.5 font-mono text-xs text-stone-600 dark:border-stone-700 dark:text-stone-400">
@@ -68,6 +72,24 @@ function Card({ p }: { p: Project }) {
             </li>
           ))}
         </ul>
+        {p.links && (
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-sm">
+            {p.links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent underline-offset-4 hover:underline dark:text-accent-dark"
+              >
+                {l.label} <span aria-hidden>↗</span>
+              </a>
+            ))}
+          </div>
+        )}
+        {p.note && (
+          <p className="mt-4 border-l-2 border-stone-300 pl-3 text-xs italic text-stone-500 dark:border-stone-700">{p.note}</p>
+        )}
       </div>
     </Tag>
   );
