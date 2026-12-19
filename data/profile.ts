@@ -298,16 +298,6 @@ export const projects: Project[] = [
     note: "Personal project: not medical advice and not yet clinically reviewed.",
   },
   {
-    name: "Enterprise Data Intelligence & Natural Language Query Agent",
-    blurb: "A hybrid RAG and Text-to-SQL analytics agent that lets non-technical business users query transactional databases and documentation in plain English.",
-    details: [
-      "Vector indexing pipelines over business documentation for retrieval-augmented answers.",
-      "SQL schema guardrails and automated execution safety checks to protect data integrity.",
-      "Cut ad-hoc reporting turnaround by 70% by replacing manual query requests with self-serve questions.",
-    ],
-    stack: ["Python", "Azure OpenAI", "RAG", "Text-to-SQL", "LlamaIndex", "SQL Server"],
-  },
-  {
     name: "VANET Threat Detection",
     blurb: "Hybrid deep learning system detecting malicious spoofing in vehicular networks (capstone).",
     details: [
