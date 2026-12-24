@@ -4,121 +4,631 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-handwriting), "Bradley Hand", "Marker Felt", cursive;
+  --font-sans: var(--font-rounded), "Avenir Next", "SF Pro Rounded", ui-rounded, system-ui, sans-serif;
   --font-mono: var(--font-mono-jb), ui-monospace, monospace;
-
-  /* Sand & ocean palette: "sea" = ocean blue accent, "coral" = wet sand / driftwood secondary, stone = dry sand (light) / deep sea night (dark). */
-  --color-accent: #2d6a85;
-  --color-accent-dark: #8cc3da;
-  --color-seafoam: #c3d8df;
-  --color-shell: #ece2d2;
-
-  --color-sea-50: #eef4f6;
-  --color-sea-100: #dfe9ec;
-  --color-sea-200: #c3d8df;
-  --color-sea-300: #8cc3da;
-  --color-sea-400: #5f9fbd;
-  --color-sea-500: #3f84a3;
-  --color-sea-600: #2d6a85;
-  --color-sea-700: #245770;
-  --color-sea-800: #1d4558;
-  --color-sea-900: #173645;
-  --color-sea-950: #0e2430;
-
-  --color-coral-50: #faf6ef;
-  --color-coral-100: #f3ebdd;
-  --color-coral-200: #e8dac3;
-  --color-coral-300: #d9c3a3;
-  --color-coral-400: #c7a982;
-  --color-coral-500: #b08d63;
-  --color-coral-600: #94744d;
-  --color-coral-700: #7a5f3e;
-  --color-coral-800: #5f4a31;
-  --color-coral-900: #463726;
-  --color-coral-950: #2a2117;
-
-  /* Neutrals re-tinted: warm sand in light mode, deep ocean night in dark mode */
-  --color-stone-50: #f4ece0;
-  --color-stone-100: #ece2d2;
-  --color-stone-200: #e0d3bc;
-  --color-stone-300: #cbbca2;
-  --color-stone-400: #9c9080;
-  --color-stone-500: #6e665b;
-  --color-stone-600: #4f4a43;
-  --color-stone-700: #2c3f49;
-  --color-stone-800: #1f313b;
-  --color-stone-900: #16252e;
-  --color-stone-950: #0f1c24;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; overflow-x: clip; } /* clip on <html> is what stops sideways scrolling on phones */
-/* overflow-x: clip lets decorative blobs spill past the content column without causing sideways scroll */
-body { @apply bg-stone-50 text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100; overflow-x: clip; }
-
-/* Highlighted words: plain solid sea colour (no underline) */
-.text-gradient { color: var(--color-accent); }
-.dark .text-gradient { color: var(--color-accent-dark); }
-
-/* Hero sea: two wave layers drifting sideways (each SVG is 2 tiles wide; -50% loops seamlessly) */
-@keyframes wave { to { transform: translateX(-50%); } }
-.wave { animation: wave var(--wave-d, 14s) linear infinite; }
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-.bob { animation: bob 4s ease-in-out infinite; }
-/* Day/night window: clouds drifting, stars twinkling */
-@keyframes cloud { from { transform: translateX(-24px); } to { transform: translateX(44px); } }
-.cloud { animation: cloud var(--cloud-d, 9s) linear infinite; }
-@keyframes twinkle { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
-.twinkle { animation: twinkle 2.4s ease-in-out infinite; }
-/* footer coffee steam */
-@keyframes steam { 0% { transform: translateY(2px) scaleY(.6); opacity: 0; } 40% { opacity: .8; } 100% { transform: translateY(-6px) scaleY(1); opacity: 0; } }
-.steam { animation: steam 1.8s ease-out infinite; }
-
-/* Infinite icon marquee (track holds the list twice; -50% loops seamlessly) */
-@keyframes marquee { to { transform: translateX(-50%); } }
-.marquee-track { animation: marquee var(--marquee-speed, 40s) linear infinite; }
-.marquee-reverse { animation-direction: reverse; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-::selection { background: color-mix(in srgb, var(--color-accent-dark) 35%, transparent); }
-
-/* Smooth cross-fade when the theme flips */
-html.theme-transition, html.theme-transition *, html.theme-transition *::before, html.theme-transition *::after {
-  transition: background-color .35s ease, border-color .35s ease, color .35s ease !important;
+/* ===================================================================== */
+/* ONE SINGLE UNIFIED GRADIENT ACROSS THE ENTIRE SITE (HERO TO FOOTER)   */
+/* ===================================================================== */
+:root {
+  --snow-bg: #dde5f0;
+  --site-gradient: linear-gradient(180deg, #dde5f0 0%, #ebe0e3 20%, #f3ded0 42%, #f5e5cf 62%, #e8d7db 82%, #d6dfed 100%);
+  --snow-surface: rgba(255, 253, 250, 0.94);
+  --snow-surface-solid: #fffdfa;
+  --scene-bg: linear-gradient(135deg, #f3ece7 0%, #eaeff7 100%);
+  --snow-border: rgba(15, 27, 45, 0.16);
+  --snow-ink: #0f1b2d;
+  --snow-muted: #2c3e55;
+  --snow-accent: #1d4f8a;
+  --snow-shadow: 0 20px 46px -18px rgba(15, 27, 45, 0.24);
+  --mark-bg: rgba(29, 79, 138, 0.14);
+  --pill-bg: rgba(255, 253, 250, 0.95);
+  --hill-fill: rgba(255, 253, 250, 0.62);
 }
 
-/* Underline that sweeps in from the left on hover and out to the right on leave */
-.link-sweep {
-  background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0% 1px;
-  transition: background-size .35s cubic-bezier(.22,1,.36,1), color .2s;
+.dark {
+  --snow-bg: #182752;
+  --site-gradient: linear-gradient(180deg, #182752 0%, #132248 24%, #101d3e 52%, #0d1834 78%, #091329 100%);
+  --snow-surface: rgba(11, 22, 46, 0.91);
+  --snow-surface-solid: #0f1f40;
+  --scene-bg: linear-gradient(135deg, #102042 0%, #1a315e 100%);
+  --snow-border: rgba(186, 220, 255, 0.24);
+  --snow-ink: #f8fbff;
+  --snow-muted: #d0dff2;
+  --snow-accent: #7deeff;
+  --snow-shadow: 0 24px 52px -18px rgba(0, 0, 0, 0.68);
+  --mark-bg: rgba(125, 238, 255, 0.22);
+  --pill-bg: rgba(11, 22, 46, 0.94);
+  --hill-fill: rgba(196, 224, 255, 0.12);
 }
-.link-sweep:hover { background-position: left bottom; background-size: 100% 1px; }
 
-/* Floating glyphs: idle drift + sparkle twinkle (cursor reactions are handled in JS) */
-@keyframes glyph-drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@keyframes glyph-twinkle { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-.glyph-drift { animation: glyph-drift 6s ease-in-out infinite; }
-.glyph-twinkle { animation-name: glyph-drift, glyph-twinkle; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--site-gradient);
+  background-color: var(--snow-bg);
+  color: var(--snow-ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.4s ease, color 0.25s ease;
+}
+
+/* Whole-Page Font D3 Display Class */
+.font-d3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Playfair Display Italic ONLY for Divyasree Vemula */
+.font-name {
+  font-family: var(--font-name-serif), Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Fraunces Soft Storybook Serif ONLY for Card & Chapter Titles */
+.font-card {
+  font-family: var(--font-card-serif), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* Opening Name Animation: Single Smooth Reveal Written in Snow */
+@keyframes snowWriteReveal {
+  0% { clip-path: inset(-12% 104% -12% -6%); opacity: 0.25; }
+  15% { opacity: 1; }
+  100% { clip-path: inset(-12% -8% -12% -6%); opacity: 1; }
+}
+
+.name-pending {
+  opacity: 0;
+  clip-path: inset(-12% 104% -12% -6%);
+}
+
+.anim-snow-write {
+  will-change: clip-path, opacity;
+  animation: snowWriteReveal 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Plain Theme-Matched Contact Icons */
+.social-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  color: var(--snow-ink);
+  opacity: 0.78;
+  transition: color 0.2s ease, opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.social-icon-link:hover {
+  color: var(--snow-accent);
+  opacity: 1;
+  transform: translateY(-2px) scale(1.08);
+}
+
+/* Twinkling Music Equalizer Bars */
+@keyframes twinkleBar {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.65; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+.music-bar {
+  transform-origin: bottom;
+  animation: twinkleBar 1.2s ease-in-out infinite;
+}
+
+/* Day / Night Watercolor Scene Layer Crossfade */
+.scene-day {
+  opacity: 1;
+  transition: opacity 0.55s ease;
+}
+
+.scene-night {
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+
+.dark .scene-day {
+  opacity: 0;
+}
+
+.dark .scene-night {
+  opacity: 1;
+}
+
+/* Open Winter Storybook Page-Turn Animation */
+@keyframes bookPageTurn {
+  0% { opacity: 0.2; transform: perspective(1400px) rotateY(-68deg); }
+  100% { opacity: 1; transform: perspective(1400px) rotateY(0deg); }
+}
+
+.book-page-turn {
+  transform-origin: left center;
+  animation: bookPageTurn 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.s-muted {
+  color: var(--snow-muted);
+}
+
+.s-accent {
+  color: var(--snow-accent);
+}
+
+.s-border {
+  border-color: var(--snow-border);
+}
+
+/* Storybook Card Surface */
+.storybook-card {
+  background: var(--snow-surface);
+  border: 1px solid var(--snow-border);
+  box-shadow: var(--snow-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Clean Editorial Arrow Links */
+.arrow-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  padding-bottom: 2px;
+  cursor: pointer;
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+.arrow-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.28;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.arrow-link:hover {
+  color: var(--snow-accent);
+}
+
+.arrow-link:hover::after {
+  opacity: 0.92;
+  transform: scaleX(1);
+}
+
+.arrow-link-accent {
+  color: var(--snow-accent);
+  font-weight: 600;
+}
+
+.arrow-link-accent::after {
+  opacity: 0.58;
+  transform: scaleX(1);
+}
+
+.arrow-link .arr {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrow-link:hover .arr-ne {
+  transform: translate(2px, -2px);
+}
+
+.arrow-link:hover .arr-r {
+  transform: translateX(3px);
+}
+
+.arrow-link:hover .arr-l {
+  transform: translateX(-3px);
+}
+
+.arrow-link:hover .arr-d {
+  transform: translateY(3px);
+}
+
+/* Option N1: Draped Fairy-Light Hanging Tags */
+@keyframes fairyTwinkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.24); }
+}
+
+.fairy-bulb {
+  animation: fairyTwinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes tagSway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.hang-tag {
+  transform-origin: top center;
+  animation: tagSway 4.4s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+
+.hang-tag:hover {
+  animation: none;
+  transform: rotate(0deg) translateY(2px) scale(1.06);
+}
+
+.hang-tag-pill {
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 253, 249, 0.96);
+  color: #0f1b2d;
+  border: 1px solid rgba(15, 27, 45, 0.16);
+  border-top: 2px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 27, 45, 0.14);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.dark .hang-tag-pill {
+  background: rgba(12, 24, 50, 0.92);
+  color: #f8fbff;
+  border: 1px solid rgba(186, 226, 255, 0.32);
+  border-top: 2px solid rgba(226, 244, 255, 0.86);
+  box-shadow: 0 4px 16px rgba(4, 10, 26, 0.55);
+}
+
+.hang-tag-resume {
+  padding: 5px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(29, 79, 138, 0.94), rgba(20, 58, 108, 0.97));
+  color: #f8fbff;
+  border: 1px solid rgba(29, 79, 138, 0.35);
+  border-top: 2px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(15, 39, 74, 0.24);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dark .hang-tag-resume {
+  background: rgba(125, 238, 255, 0.18);
+  color: #e8fbff;
+  border: 1px solid rgba(125, 238, 255, 0.55);
+  border-top: 2px solid #e0f7ff;
+  box-shadow: 0 0 18px rgba(125, 238, 255, 0.28);
+}
+
+/* Minimal Floating Corner Snow-Tag + Top-Right Night Toggle */
+.corner-float {
+  background: var(--pill-bg);
+  border: 1px solid var(--snow-border);
+  border-top: 2px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--snow-shadow);
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.corner-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+}
+
+.corner-shown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Strong Readability Halo Over Painted Snow & Sky in BOTH Light and Dark Modes */
+.hero-intro-col,
+.road-text-halo {
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.98), 0 0 22px rgba(255, 255, 255, 0.96), 0 0 4px rgba(255, 255, 255, 0.92);
+}
+
+.dark .hero-intro-col,
+.dark .road-text-halo {
+  text-shadow: 0 2px 12px rgba(4, 10, 24, 0.98), 0 0 26px rgba(4, 10, 24, 0.94), 0 0 5px rgba(4, 10, 24, 0.92);
+}
+
+.road-veil {
+  background: linear-gradient(180deg, rgba(244, 232, 224, 0.28) 0%, rgba(235, 224, 230, 0.44) 100%);
+}
+
+.dark .road-veil {
+  background: linear-gradient(180deg, rgba(10, 20, 44, 0.26) 0%, rgba(8, 17, 38, 0.52) 100%);
+}
+
+@keyframes hearthGlow {
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 1; }
+}
+
+.cabin-window {
+  animation: hearthGlow 3.8s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.gentle-float {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+/* Crisp State-Driven Scroll Card Slots (Zero Scale Blur, Zero Mid-Fade Sticking) */
+.scroll-card-slot {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center center;
+}
+
+.scroll-card-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+  z-index: 20;
+}
+
+.scroll-card-past {
+  opacity: 0;
+  transform: translate3d(0, -32px, 0);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.scroll-card-future {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.exp-card-past {
+  opacity: 0;
+  transform: translate3d(-34px, 0, 0);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.exp-card-future {
+  opacity: 0;
+  transform: translate3d(34px, 0, 0);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Optional 3D Flip for Project Highlights */
+.flip-scene {
+  perspective: 1200px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-scene.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+.flip-scene:hover .flip-front {
+  border-color: var(--snow-accent);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--snow-accent) 24%, transparent);
+}
+
+/* Animated Winter Control Icons (S3 Vinyl Turntable + U1 Sun/Moon Campfire + U3 Tooltips) */
+.winter-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 12px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+}
+
+.winter-icon-btn:hover {
+  transform: translateY(-2px) scale(1.08);
+}
+
+.winter-icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* U3: Instant Custom Storybook Tooltip Pill */
+.winter-icon-btn[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--pill-bg);
+  color: var(--snow-ink);
+  border: 1px solid var(--snow-border);
+  box-shadow: var(--snow-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 60;
+}
+
+.winter-icon-right[data-tip]::after {
+  left: auto;
+  right: 0;
+  transform: translateY(4px);
+}
+
+.winter-icon-btn[data-tip]:hover::after,
+.winter-icon-btn[data-tip]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.winter-icon-right[data-tip]:hover::after,
+.winter-icon-right[data-tip]:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .winter-icon-btn[data-tip]::after {
+    display: none;
+  }
+}
+
+@keyframes vinylSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.vinyl-disc-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vinylSpin 3.6s linear infinite;
+}
+
+.vinyl-arm {
+  transform-origin: 31px 14.2px;
+  transform: rotate(-20deg);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vinyl-arm-on {
+  transform: rotate(0deg);
+}
+
+@keyframes noteFloatUp {
+  0% { opacity: 0; transform: translateY(3px) scale(0.85); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-5px) scale(1.05); }
+}
+
+.snowman-note-a {
+  animation: noteFloatUp 1.86s ease-out infinite;
+}
+
+.snowman-note-b {
+  animation: noteFloatUp 1.86s ease-out 0.93s infinite;
+}
+
+@keyframes flameFlicker {
+  0%, 100% { transform: scale(1, 1) rotate(-1deg); }
+  35% { transform: scale(1.06, 0.94) rotate(2deg); }
+  70% { transform: scale(0.95, 1.07) rotate(-2deg); }
+}
+
+.campfire-flame {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flameFlicker 1.35s ease-in-out infinite;
+}
+
+.campfire-core {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flameFlicker 1.05s ease-in-out 0.2s infinite;
+}
+
+.campfire-halo {
+  animation: hearthGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes sparkRise {
+  0% { opacity: 0; transform: translateY(5px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+
+.campfire-spark-a {
+  animation: sparkRise 1.7s ease-out infinite;
+}
+
+.campfire-spark-b {
+  animation: sparkRise 2.1s ease-out 0.65s infinite;
+}
+
+/* Clean ATS-Friendly Print / Save-as-PDF Stylesheet for /resume */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  canvas,
+  #flake-follower {
+    display: none !important;
+  }
+  .resume-sheet {
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .glyph-drift, .wave, .bob, .cloud, .twinkle, .steam, .marquee-track { animation: none; }
+  .fairy-bulb,
+  .hang-tag,
+  .gentle-float,
+  .music-bar,
+  .vinyl-disc-spin,
+  .snowman-note-a,
+  .snowman-note-b,
+  .campfire-flame,
+  .campfire-core,
+  .campfire-halo,
+  .campfire-spark-a,
+  .campfire-spark-b {
+    animation: none;
+  }
 }
-
-/* Skill orbit: rings spin, logos counter-spin to stay upright; hovering/focusing a logo pauses all of it */
-@keyframes orbit-spin { to { transform: rotate(360deg); } }
-@keyframes orbit-unspin { to { transform: rotate(-360deg); } }
-.orbit-ring, .orbit-upright { animation: orbit-spin var(--orbit-d) linear infinite; }
-.orbit-upright, .orbit-ring-rev { animation-name: orbit-unspin; }
-.orbit-ring-rev .orbit-upright { animation-name: orbit-spin; }
-.orbit:has(.orbit-item:hover, .orbit-item:focus) :is(.orbit-ring, .orbit-upright) { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .orbit-ring, .orbit-upright { animation: none; } }
-
-/* Dark mode: the muted grey (#7b7468) is too faint on the dark teal background, so lift it to ~5:1 */
-.dark { --color-stone-500: #9d9485; }
-
-
-/* Light mode: the muted grey sits just under 4.5:1 on the cream background, so darken it a touch */
-html:not(.dark) { --color-stone-500: #645c52; }
-
-/* Section titles written in sand: letters look pressed in (dark top edge, light lower lip) */
-.sand-letters { text-shadow: 0 -1px 0 rgba(60,45,30,.35), 0 1.5px 0 rgba(255,250,240,.7); }
-.dark .sand-letters { text-shadow: 0 -1px 0 rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.12); }

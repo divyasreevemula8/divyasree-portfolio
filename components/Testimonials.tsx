@@ -1,94 +1,131 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { recommendationsUrl, testimonials, type Testimonial } from "@/data/profile";
-import { SectionLabel } from "./Reveal";
+import { useEffect, useRef, useState } from "react";
+import { recommendationsUrl, testimonials } from "@/data/profile";
 
-const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").slice(0, 2);
-
-// Quote with its `highlight` phrase marked by a flat highlighter stroke that sweeps across when seen.
-function Quote({ t }: { t: Testimonial }) {
-  const at = t.highlight ? t.quote.indexOf(t.highlight) : -1;
-  if (at < 0) return <>{t.quote}</>;
+function renderHighlightedQuote(quote: string, highlight?: string) {
+  if (!highlight) return quote;
+  const idx = quote.indexOf(highlight);
+  if (idx === -1) return quote;
   return (
     <>
-      {t.quote.slice(0, at)}
-      <motion.mark
-        initial={{ backgroundSize: "0% 45%" }}
-        whileInView={{ backgroundSize: "100% 45%" }}
-        viewport={{ once: true, margin: "-30% 0px" }}
-        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-        className="bg-transparent bg-[linear-gradient(#d9c3a3,#d9c3a3)] bg-left-bottom bg-no-repeat text-[inherit] [box-decoration-break:clone] [-webkit-box-decoration-break:clone] dark:bg-[linear-gradient(rgba(236,127,105,.45),rgba(236,127,105,.45))]"
-      >
-        {t.highlight}
-      </motion.mark>
-      {t.quote.slice(at + t.highlight!.length)}
+      {quote.slice(0, idx)}
+      <span className="px-1 rounded-sm font-semibold" style={{ background: "var(--mark-bg)", color: "var(--snow-ink)" }}>
+        {highlight}
+      </span>
+      {quote.slice(idx + highlight.length)}
     </>
   );
 }
 
-// One card in the deck: sticks near the top, and shrinks/dims as later cards slide over it.
-function StackCard({ t, i, n, progress }: { t: Testimonial; i: number; n: number; progress: MotionValue<number> }) {
-  const target = 1 - (n - 1 - i) * 0.05;
-  const scale = useTransform(progress, [i / n, 1], [1, target]);
-  const opacity = useTransform(progress, [i / n, 1], [1, i === n - 1 ? 1 : 0.75]);
-
-  return (
-    <div className="sticky top-20 flex min-h-[60vh] items-start justify-center sm:top-24 sm:min-h-[70vh]">
-      <motion.figure
-        style={{ scale, opacity, top: i * 22 }}
-        className="relative w-full origin-top overflow-hidden rounded-3xl border border-stone-200 bg-stone-50 p-5 shadow-[0_18px_40px_-24px_rgba(15,30,38,.35)] sm:p-9 dark:border-stone-800 dark:bg-stone-900"
-      >
-        <motion.span
-          aria-hidden
-          initial={{ scale: 0.3, rotate: -30, opacity: 0 }}
-          whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ type: "spring", stiffness: 200, damping: 12 }}
-          className="pointer-events-none absolute -top-4 right-6 select-none font-serif text-[6rem] leading-none sm:text-[9rem] text-coral-300 dark:text-coral-400/70"
-        >
-          &ldquo;
-        </motion.span>
-
-        <blockquote className="relative text-base leading-relaxed text-stone-700 sm:text-lg dark:text-stone-300">
-          <Quote t={t} />
-        </blockquote>
-
-        <figcaption className="mt-7 flex flex-wrap items-center gap-4">
-          <span className="grid h-12 w-12 place-items-center rounded-full bg-sea-200 text-sm font-bold text-sea-800 dark:bg-sea-800 dark:text-sea-100">{initials(t.name)}</span>
-          <div className="min-w-0 flex-1">
-            <p className="font-semibold">{t.name}</p>
-            <p className="text-sm text-stone-500">{t.title}</p>
-            <p className="font-mono text-[11px] text-stone-500 dark:text-stone-400">
-              {t.relation} · {t.date}
-            </p>
-          </div>
-          <a href={recommendationsUrl} target="_blank" rel="noopener noreferrer" data-cursor-label="read" className="link-sweep font-mono text-xs text-accent dark:text-accent-dark">
-            See on LinkedIn ↗
-          </a>
-        </figcaption>
-        <span className="absolute bottom-3 right-5 font-mono text-[10px] text-stone-500 dark:text-stone-400">
-          {i + 1}/{n}
-        </span>
-      </motion.figure>
-    </div>
-  );
-}
-
 export function Testimonials() {
-  const deck = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: deck, offset: ["start start", "end end"] });
-  const n = testimonials.length;
+  const sectionRef = useRef<HTMLElement>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  const count = testimonials.length;
+
+  useEffect(() => {
+    let lastActive = -1;
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const sec = sectionRef.current;
+      if (!sec) return;
+      const r = sec.getBoundingClientRect();
+      const scrollable = Math.max(1, sec.offsetHeight - window.innerHeight);
+      const prog = Math.min(0.9999, Math.max(0, -r.top / scrollable));
+      const active = Math.min(count - 1, Math.floor(prog * count));
+
+      if (active !== lastActive) {
+        lastActive = active;
+        setActiveIdx(active);
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [count]);
+
+  const scrollToRec = (idx: number) => {
+    const sec = sectionRef.current;
+    if (!sec || count <= 1) return;
+    const top = sec.getBoundingClientRect().top + window.scrollY;
+    const scrollable = Math.max(1, sec.offsetHeight - window.innerHeight);
+    window.scrollTo({ top: top + ((idx + 0.5) / count) * scrollable, behavior: "smooth" });
+  };
 
   return (
-    <section id="testimonials" className="pt-20 sm:pt-24">
-      <SectionLabel>Kind words</SectionLabel>
-      <p className="-mt-4 mb-6 font-mono text-xs text-stone-500">keep scrolling, the cards stack ↓</p>
-      <div ref={deck} className="relative">
-        {testimonials.map((t, i) => (
-          <StackCard key={t.name} t={t} i={i} n={n} progress={scrollYProgress} />
-        ))}
+    <section id="testimonials" ref={sectionRef} className="relative" style={{ height: "240vh" }}>
+      <div className="sticky top-0 min-h-screen flex flex-col justify-center pt-20 pb-12 sm:py-16">
+        <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+          <div className="road-text-halo flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <h2 className="font-d3 text-4xl sm:text-5xl">What People Say</h2>
+            <a href={recommendationsUrl} target="_blank" rel="noreferrer" className="arrow-link text-xs sm:text-sm font-semibold">
+              Read all on LinkedIn <span className="arr arr-ne">↗</span>
+            </a>
+          </div>
+
+          {/* Crisp Non-Blurry Quote Stage */}
+          <div className="relative mt-9 mx-auto w-full max-w-[580px] h-[335px] sm:h-[275px]">
+            <div className="relative h-full w-full">
+              {testimonials.map((item, i) => {
+                const stateCls =
+                  i === activeIdx
+                    ? "scroll-card-active"
+                    : i < activeIdx
+                      ? "scroll-card-past"
+                      : "scroll-card-future";
+
+                return (
+                  <div key={item.name} className={`scroll-card-slot ${stateCls}`}>
+                    <article className="storybook-card relative h-full w-full rounded-3xl p-6 sm:p-7 flex flex-col justify-between overflow-y-auto">
+                      <blockquote className="text-sm sm:text-[15px] leading-relaxed s-muted">
+                        “{renderHighlightedQuote(item.quote, item.highlight)}”
+                      </blockquote>
+                      <div className="border-t s-border pt-3.5 mt-3 flex items-end justify-between gap-3">
+                        <div>
+                          <div className="font-card text-base sm:text-lg">{item.name}</div>
+                          <div className="text-xs sm:text-sm s-muted">
+                            {item.title} · {item.relation}
+                          </div>
+                        </div>
+                        <span className="font-mono text-xs sm:text-sm s-muted shrink-0">{item.date}</span>
+                      </div>
+                    </article>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Minimal Auto-Tracking Name Selector */}
+          <div className="road-text-halo mt-6 flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm font-semibold">
+            {testimonials.map((t, i) => (
+              <button
+                key={t.name}
+                type="button"
+                onClick={() => scrollToRec(i)}
+                className={`arrow-link ${i === activeIdx ? "arrow-link-accent" : "opacity-85"}`}
+              >
+                {t.name.split(" ")[0]}
+              </button>
+            ))}
+            <span className="font-mono text-xs sm:text-sm s-muted">
+              {activeIdx + 1} / {count}
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );

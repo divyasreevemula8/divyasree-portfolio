@@ -1,47 +1,27 @@
-// All knobs for the cursor effects live here. Values are in CSS pixels / milliseconds.
-
-export const trail = {
-  // "reveal": the brush uncovers a hidden dot-grid "data" pattern underneath the page.
-  // "ink":    the brush paints a soft colour wash instead.
-  mode: "reveal" as "reveal" | "ink",
-
-  brushSize: 80, // brush radius. Bigger = wider reveal.
-  brushOpacity: 0.22, // peak alpha of each stamp. Overlapping stamps add up, so this sets how fast strokes build.
-  halfLife: 380, // ms for a stamp to fade to half strength. ~200 = quick wisp, ~1500 = lingering trail.
-  spacing: 8, // px between stamps along the path. Lower = smoother but more work.
-  maxStamps: 450, // hard cap on live stamps, which bounds the per-frame cost.
-  maxDpr: 1.5, // caps canvas resolution on retina screens; the brush is soft, so higher is wasted work.
-
-  // reveal-mode pattern
-  cell: 14, // dot grid spacing
-  dot: 1.3, // dot radius
-  patternAlpha: { light: 0.55, dark: 0.6 }, // overall strength of the revealed pattern
-
-  // ink-mode colours
-  ink: { light: "rgba(31,127,122,0.16)", dark: "rgba(143,216,210,0.16)" },
-};
+// Cursor tuning for the Cozy Snowy Storybook theme (Morning Snow & Winter Night Aurora).
 
 export const sparks = {
-  spacing: 14, // px of pointer travel per spark. Lower = denser trail.
-  life: [450, 850] as [number, number], // ms range each spark lives
-  size: [2, 4.5] as [number, number], // px range of spark radius
-  speed: 0.9, // random scatter speed (px/frame)
-  drag: 0.35, // how much of the pointer's own motion sparks inherit (0 = none, 1 = all)
-  gravity: 0.045, // px/frame² pull downward; 0 = float in place
-  burst: 18, // sparks fired on click
-  hoverBoost: 2, // spark multiplier while over links/buttons
-  max: 260, // hard cap on live sparks
+  spacing: 13,
+  life: [460, 880] as [number, number],
+  size: [2.2, 4.8] as [number, number],
+  speed: 0.85,
+  drag: 0.32,
+  gravity: 0.04,
+  burst: 16,
+  hoverBoost: 2,
+  max: 240,
   colors: {
-    light: ["#2d6a85", "#5f9fbd", "#b08d63", "#d9c3a3"],
-    dark: ["#8cc3da", "#c7a982", "#f6e3c6", "#ffffff"],
+    // Morning snow: deep glacier blue, winter sky, frost silver, bright snow
+    light: ["#1d4f8a", "#4a90c2", "#8bc4ea", "#ffffff"],
+    // Winter night aurora: aurora mint, icy cyan, starlight blue, bright snow
+    dark: ["#5eead4", "#7dd3fc", "#bae6fd", "#ffffff"],
   },
 };
 
 export const star = {
-  size: 26, // px at rest
-  hoverSize: 44, // px over links/buttons (and when showing a label)
-  offset: 14, // px the star sits below-right of the pointer, so it never hides what you point at
-  follow: { stiffness: 300, damping: 26, mass: 0.6 }, // lag behind the pointer; lower stiffness = floatier
-  roll: 0.6, // degrees of spin per px of horizontal travel (the "rolling starfish")
+  size: 24,
+  hoverSize: 38,
+  offset: 14,
+  follow: { stiffness: 300, damping: 26, mass: 0.6 },
+  roll: 0.55,
 };
-

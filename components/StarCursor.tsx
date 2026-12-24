@@ -4,13 +4,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { star as cfg } from "@/lib/cursorConfig";
 
-// Cursor follower that changes with the theme:
-//  light → a coral starfish that "rolls" as it follows the pointer
-//  dark  → a soft glowing star that twinkles
-// It grows and spins over links/buttons, and shows a small tag for elements with data-cursor-label.
-// The native cursor stays visible; this only runs on fine pointers without reduced motion.
-
-const STAR = "M12 1.8c.9 0 1.4 2.6 2.2 5.7.4 1.4 1 1.9 2.5 2.1 3.2.4 5.7.8 5.7 1.7s-2.3 1.9-5 3.4c-1.2.7-1.5 1.4-1.2 2.8.7 3.2 1.2 5.6.4 6.1-.8.5-2.6-1.3-4.8-3.6-1-1-1.7-1-2.7 0-2.2 2.3-4 4.1-4.8 3.6s-.3-2.9.4-6.1c.3-1.4 0-2.1-1.2-2.8-2.7-1.5-5-2.5-5-3.4s2.5-1.3 5.7-1.7c1.5-.2 2.1-.7 2.5-2.1C10.6 4.4 11.1 1.8 12 1.8z";
+// Theme-matched cursor companion:
+//  Morning Snow (light) -> delicate 6-point glacier snowflake crystal that spins as you glide
+//  Winter Night (dark)  -> softly glowing aurora frost star
 
 export function StarCursor() {
   const [enabled, setEnabled] = useState(false);
@@ -23,7 +19,6 @@ export function StarCursor() {
   const y = useMotionValue(-100);
   const sx = useSpring(x, cfg.follow);
   const sy = useSpring(y, cfg.follow);
-  // rolling: rotation follows horizontal travel
   const roll = useTransform(sx, (v) => v * cfg.roll);
 
   useEffect(() => {
@@ -77,29 +72,38 @@ export function StarCursor() {
     >
       <motion.div style={{ rotate: roll }}>
         <motion.div
-          animate={{ width: size, height: size, scale: down ? 0.75 : 1, rotate: hot || label ? 72 : 0 }}
+          animate={{ width: size, height: size, scale: down ? 0.78 : 1, rotate: hot || label ? 60 : 0 }}
           transition={{ type: "spring", stiffness: 300, damping: 18 }}
         >
-          {/* light: starfish */}
-          <svg viewBox="0 0 24 24" className="h-full w-full dark:hidden">
-            <path d={STAR} fill="#c7a982" stroke="#94744d" strokeWidth="0.9" strokeLinejoin="round" opacity={hot || label ? 0.75 : 1} />
-            <g fill="#fff4f1" opacity=".9">
-              <circle cx="12" cy="7" r=".7" />
-              <circle cx="16.6" cy="11.4" r=".7" />
-              <circle cx="14.6" cy="16.7" r=".7" />
-              <circle cx="9.4" cy="16.7" r=".7" />
-              <circle cx="7.4" cy="11.4" r=".7" />
-              <circle cx="12" cy="12.3" r="1" />
+          {/* Morning Snow: crisp 6-point glacier snowflake */}
+          <svg viewBox="0 0 24 24" className="h-full w-full drop-shadow-[0_1px_3px_rgba(30,65,105,0.28)] dark:hidden">
+            <g stroke="#2f6d99" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity={hot || label ? 0.92 : 0.78}>
+              <line x1="12" y1="2.5" x2="12" y2="21.5" />
+              <line x1="3.8" y1="7.2" x2="20.2" y2="16.8" />
+              <line x1="20.2" y1="7.2" x2="3.8" y2="16.8" />
+              <path d="M9.6 5.2 L12 7.5 L14.4 5.2" />
+              <path d="M9.6 18.8 L12 16.5 L14.4 18.8" />
+              <path d="M5.6 10.6 L8.6 9.8 L7.4 6.8" />
+              <path d="M18.4 13.4 L15.4 14.2 L16.6 17.2" />
+              <path d="M16.6 6.8 L15.4 9.8 L18.4 10.6" />
+              <path d="M7.4 17.2 L8.6 14.2 L5.6 13.4" />
             </g>
+            <circle cx="12" cy="12" r="2.2" fill="#ffffff" stroke="#2f6d99" strokeWidth="1.1" />
           </svg>
-          {/* dark: glowing star */}
+
+          {/* Winter Night: glowing aurora frost star */}
           <motion.svg
             viewBox="0 0 24 24"
-            className="hidden h-full w-full drop-shadow-[0_0_6px_rgba(246,227,198,.85)] dark:block"
-            animate={{ opacity: [1, 0.7, 1] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="hidden h-full w-full drop-shadow-[0_0_8px_rgba(94,234,212,0.85)] dark:block"
+            animate={{ opacity: [1, 0.72, 1] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           >
-            <path d={STAR} fill="#f6e3c6" opacity={hot || label ? 0.8 : 1} />
+            <g stroke="#7dd3fc" strokeWidth="1.4" strokeLinecap="round" fill="none">
+              <line x1="12" y1="2.5" x2="12" y2="21.5" />
+              <line x1="3.8" y1="7.2" x2="20.2" y2="16.8" />
+              <line x1="20.2" y1="7.2" x2="3.8" y2="16.8" />
+            </g>
+            <path d="M12 4.5 Q12 12 19.5 12 Q12 12 12 19.5 Q12 12 4.5 12 Q12 12 12 4.5 Z" fill="#e0f7ff" />
           </motion.svg>
         </motion.div>
       </motion.div>
@@ -107,10 +111,10 @@ export function StarCursor() {
         {label && (
           <motion.span
             key={label}
-            initial={{ opacity: 0, y: -4, scale: 0.8 }}
+            initial={{ opacity: 0, y: -4, scale: 0.85 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            className="mt-1 rounded-full bg-stone-900 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-stone-50 dark:bg-shell dark:text-stone-900"
+            exit={{ opacity: 0, scale: 0.85 }}
+            className="mt-1 bg-[#1e2d3d] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-white dark:bg-[#5eead4] dark:text-[#091529]"
           >
             {label}
           </motion.span>

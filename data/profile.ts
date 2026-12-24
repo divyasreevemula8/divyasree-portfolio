@@ -50,7 +50,7 @@ export const stats = [
 
 // Put your resume in /public and set the file name here. A PDF is best (export from Word: File → Save As → PDF).
 // Served at <site>/<basePath>/<file>; see components/Resume.ts for how the URL is built.
-export const resumeFile = "Divyasree_Vemula_Resume.docx";
+export const resumeFile = "Divyasree_Vemula_Resume.pdf";
 
 export type FlowNode = { label: string; sub: string; desc: string };
 export type Viz = {
@@ -257,8 +257,8 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "LoonieList Grocery Prices",
-    blurb: "What everyday groceries cost across Canada, by province and over time: the analytics side of my LoonieList price app.",
+    name: "LoonieList Grocery Dashboard",
+    blurb: "What everyday groceries cost across Canada, by province and over time: the end-to-end analytics warehouse and BI report behind LoonieList.",
     details: [
       "Python ingest of Statistics Canada retail prices and food CPI into Google BigQuery, with retries and a checksum manifest.",
       "dbt star schema (staging → core → marts) guarded by 53 data-quality tests: grain, relationships, price ranges, freshness.",
@@ -266,7 +266,19 @@ export const projects: Project[] = [
       "Refreshed every month by GitHub Actions; every number is an official StatCan figure.",
     ],
     stack: ["Python", "BigQuery", "dbt", "Power BI", "DAX", "GitHub Actions"],
-    note: "The code is private while LoonieList is still being tested. Happy to give access if you're interested, just ask.",
+    note: "Dashboard repository is private while LoonieList is in testing. Happy to share access or walk through it live.",
+    scene: "loonie",
+  },
+  {
+    name: "LoonieList Web App",
+    blurb: "The interactive Canadian grocery price comparison website built to help shoppers track basket totals, compare store prices, and spot inflation trends.",
+    details: [
+      "Clean web interface letting Canadian shoppers search everyday grocery staples, compare provincial pricing, and build a personal basket.",
+      "Powered by the same curated Statistics Canada & grocery pricing model behind the LoonieList analytics dashboard.",
+      "Designed for fast, clutter-free price lookup across mobile and desktop viewports.",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "SQL", "BigQuery"],
+    note: "Currently in private testing alongside the LoonieList dashboard. Demo available on request.",
     scene: "loonie",
   },
   {
@@ -298,14 +310,15 @@ export const projects: Project[] = [
     note: "Personal project: not medical advice and not yet clinically reviewed.",
   },
   {
-    name: "VANET Threat Detection",
-    blurb: "Hybrid deep learning system detecting malicious spoofing in vehicular networks (capstone).",
+    name: "Bandhu: Voice Persona & Agent Platform",
+    blurb: "Autonomous multi-agent platform for personalized voice preservation and proactive care, built with Google Gemini, neural voice cloning, and Cloud Run.",
     details: [
-      "CNN-LSTM + SVM model over vehicle telemetry to flag anomalous behaviour.",
-      "Achieved a higher F1-score than baseline ML models.",
+      "Automated WhatsApp chat ingestion pipeline extracting lexical patterns, regional dialect nuances, and relationship context into structured PersonaProfiles.",
+      "Zero-shot neural voice cloning (IndicF5) with low-latency Google Cloud TTS fallback for real-time conversational audio.",
+      "Agentic reasoning loop using Gemini function calling, Firestore session memory, and scheduled proactive check-ins deployed on Cloud Run.",
     ],
-    stack: ["Python", "PyTorch", "CNN-LSTM", "SVM"],
-    scene: "vanet",
+    stack: ["Python", "Google Gemini", "FastAPI", "IndicF5", "Firestore", "Cloud Run"],
+    note: "Personal AI project. Happy to demo live.",
   },
 ];
 
@@ -350,10 +363,9 @@ export const testimonials: Testimonial[] = [
 export const recommendationsUrl = `${profile.linkedin}/details/recommendations/`;
 
 export const nav = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Kind words", href: "#testimonials" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "Things I Built", href: "#projects" },
+  { label: "Where I've Been", href: "#experience" },
+  { label: "What People Say", href: "#testimonials" },
+  { label: "My Toolkit", href: "#skills" },
+  { label: "Let's Talk", href: "#contact" },
 ];

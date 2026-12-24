@@ -1,15 +1,42 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Caveat, Fraunces, JetBrains_Mono, Playfair_Display, Quicksand } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import { education, profile } from "@/data/profile";
 import { skills } from "@/data/skills";
 import "./globals.css";
 
-const sans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-jb" });
+const handwriting = Caveat({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-handwriting",
+});
 
-const title = `${profile.name} — ${profile.title}`;
-// Search engines show ~155 characters; lead with the name so "Divyasree Vemula" searches match.
+const rounded = Quicksand({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-rounded",
+});
+
+const nameSerif = Playfair_Display({
+  subsets: ["latin"],
+  style: ["italic"],
+  weight: ["600", "700"],
+  variable: "--font-name-serif",
+});
+
+const cardSerif = Fraunces({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-card-serif",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono-jb",
+});
+
+const title = `${profile.name} · ${profile.title}`;
 const description = `${profile.name} is a ${profile.title} in ${profile.location} with 4+ years building ETL pipelines (Azure Data Factory, SSIS, SQL Server, Python, dbt) and Power BI and Tableau dashboards.`;
 
 export const metadata: Metadata = {
@@ -54,13 +81,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf6ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1e26" },
+    { media: "(prefers-color-scheme: light)", color: "#d9e7f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#081326" },
   ],
 };
 
-// Structured data: tells Google this site is the official page for the person "Divyasree Vemula",
-// and links it to her LinkedIn and GitHub so they're understood as the same person.
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -74,7 +99,7 @@ const jsonLd = {
       jobTitle: profile.title,
       description: profile.summary,
       url: profile.siteUrl,
-      image: new URL("me.jpg", profile.siteUrl).href,
+      image: new URL("divyasree-storybook.png", profile.siteUrl).href,
       email: `mailto:${profile.email}`,
       address: { "@type": "PostalAddress", addressLocality: "Winnipeg", addressRegion: "MB", addressCountry: "CA" },
       sameAs: [profile.linkedin, profile.github],
@@ -96,9 +121,16 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${handwriting.variable} ${rounded.variable} ${nameSerif.variable} ${cardSerif.variable} ${mono.variable}`}
+    >
       <body className="font-sans">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
         <Providers>{children}</Providers>
       </body>
     </html>
