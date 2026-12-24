@@ -197,7 +197,7 @@ export function Hero() {
               </svg>
               <span>WINNIPEG, MB{localTime ? ` · ${localTime}` : ""}</span>
             </span>
-            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <span aria-hidden="true" className="hidden xl:inline">·</span>
             <span className="whitespace-nowrap">DATA ENGINEER &amp; ANALYST</span>
           </p>
 
@@ -216,7 +216,7 @@ export function Hero() {
             />
           </div>
 
-          <p className="text-[15px] sm:text-[17px] font-medium leading-relaxed max-w-md mx-auto md:mx-0">
+          <p className="text-[15px] sm:text-[17px] font-semibold leading-relaxed max-w-md mx-auto md:mx-0">
             Engineering end-to-end data systems, from raw cloud ingestion to thoughtful visual reporting.
           </p>
 
